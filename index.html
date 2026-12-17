@@ -1925,6 +1925,7 @@ html:has(#tool-sort[open]){overflow:hidden}
 #view-labels input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--main-tone,#0765ce)}
 #view-labels .tools{margin-top:12px}
 #view-labels .tools button{flex:auto}
+#label-fields small.full{overflow-wrap:anywhere;white-space:pre-line}
 #view-labels #label-error{color:#bd2431;background:#ffecee;padding:10px;border-radius:10px}
 #view-labels #label-error:empty{display:none}
 @media(max-width:760px){
@@ -2092,8 +2093,8 @@ html:has(#tool-sort[open]){overflow:hidden}
 <dialog id="app-info" class="d-ui" aria-labelledby="app-info-title">
 <header><h2 id="app-info-title">О приложении</h2><form method="dialog"><button type="submit" id="info-close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form></header>
 <section>
-<div class="app-release"><b>BLACK RTK</b><span>Версия 8.6.2</span></div>
-<h3>8.6.2 · Ценники</h3><p>После сканирования цвет заполняется вручную. Название процессора переносится без уменьшения шрифта. В разделе оставлена одна кнопка сканирования.</p><h3>8.6.1 · Сканер QR</h3><p>Распознавание встроено в приложение. Если видеосканер недоступен, сделайте снимок.</p><h3>8.6 · Ценник по QR</h3><p>Наведите камеру на QR-код ценника. Товар и доступные характеристики появятся в редакторе. Подписи цен выводятся только вместе с суммами.</p><h3>8.5 · Ценники по модели</h3><p>Найдите товар по названию или артикулу. Проверьте подставленные характеристики, укажите цену и скачайте PDF выбранного ценника или всей подборки.</p><h3>8.4 · Цены Твери</h3><p>В разделе «Топ» можно загрузить первоначальные цены с сайта приложения или добавить их вручную из карточки МТС Shop.</p><h3>8.3 · Рейтинг скидок</h3><p>В «Акциях» откройте «Топ», чтобы сравнить абонемент и комплект. Для фильтра по бюджету загрузите прайс. В общем поиске б/у смартфоны теперь идут в конце.</p><h3>8.2 · BLACK RTK</h3><p>У приложения новое название. Исправлено закрытие окна «О приложении» с главной и из личного кабинета.</p>
+<div class="app-release"><b>BLACK RTK</b><span>Версия 8.7</span></div>
+<h3>8.7 · Данные из QR</h3><p>При сканировании оригинального ценника переносятся цены и кешбэк. Проверьте их перед печатью. QR обновляется при редактировании, исходная строка сохранена в разделе «Артикул и QR-код».</p><h3>8.6.2 · Ценники</h3><p>После сканирования цвет заполняется вручную. Название процессора переносится без уменьшения шрифта. В разделе оставлена одна кнопка сканирования.</p><h3>8.6.1 · Сканер QR</h3><p>Распознавание встроено в приложение. Если видеосканер недоступен, сделайте снимок.</p><h3>8.6 · Ценник по QR</h3><p>Наведите камеру на QR-код ценника. Товар и доступные характеристики появятся в редакторе. Подписи цен выводятся только вместе с суммами.</p><h3>8.5 · Ценники по модели</h3><p>Найдите товар по названию или артикулу. Проверьте подставленные характеристики, укажите цену и скачайте PDF выбранного ценника или всей подборки.</p><h3>8.4 · Цены Твери</h3><p>В разделе «Топ» можно загрузить первоначальные цены с сайта приложения или добавить их вручную из карточки МТС Shop.</p><h3>8.3 · Рейтинг скидок</h3><p>В «Акциях» откройте «Топ», чтобы сравнить абонемент и комплект. Для фильтра по бюджету загрузите прайс. В общем поиске б/у смартфоны теперь идут в конце.</p><h3>8.2 · BLACK RTK</h3><p>У приложения новое название. Исправлено закрытие окна «О приложении» с главной и из личного кабинета.</p>
 <h3>8.1 · Инструменты и модели</h3><p>Выберите «Настроить» на главной, чтобы переместить плитки. Акции смартфонов открываются без выбора цвета. Отличающиеся условия отмечены артикулами.</p><h3>8.0 · Акции</h3><p>Найдите товар по модели или артикулу, выберите регион и откройте условия. Сохраняйте товары в избранном. Обновить файл .xls можно в кабинете через «База акций».</p><h3>7.2 · О приложении</h3>
 <p>Нажмите ⓘ на главной или откройте «О приложении» в кабинете, чтобы узнать версию и посмотреть последние изменения.</p>
 <h3>7.1 · Поиск и закрепление</h3>
@@ -2191,7 +2192,7 @@ html:has(#tool-sort[open]){overflow:hidden}
  <p id="pr-status" role="status"></p>
  <button id="pr-restore" type="button" hidden>Вернуть встроенную базу</button>
 </details>
-<button type="button" id="office-info" aria-haspopup="dialog" aria-controls="app-info"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M11 11h1v5h1M12 7.7v.2"/></svg> О приложении <span>Версия 8.6.2</span></button>
+<button type="button" id="office-info" aria-haspopup="dialog" aria-controls="app-info"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M11 11h1v5h1M12 7.7v.2"/></svg> О приложении <span>Версия 8.7</span></button>
       <div class="settings-note">Открепление скрывает вкладку и сохраняет её данные. Найдите закрытую вкладку в поиске и введите её код. Плитка автоматически закрепится на главной до ручного открепления. При повторном открытии потребуется код. Вкладка «Счёт» открывает калькулятор, другие пользовательские вкладки — блокнот.</div></div>
     </div>
   </div>
@@ -10419,7 +10420,7 @@ function draw(canvas,d,dim=size){
  if(d.warn)block(d.notice,16,553,278,36,11.5,2)
  const org=d.org==='АО"РТК"'?'АО «РТК»':d.org
  ;[d.sku,dateText(d.date),org].forEach((v,i)=>text(v,323,550+i*12,10.3,59,T,'center'))
- let msg=d.auto?[d.sku,d.date.split('-').reverse().join('.'),d.org].filter(Boolean).join(' '):d.qr
+ let msg=ticketPayload(d)
  if(msg){
   if(msg!==lastCode){
    let bytes=new TextEncoder().encode(msg)
@@ -10529,7 +10530,7 @@ const groups=[
  ['Характеристики','cam Камера','screen Диагональ, ″','bat Батарея','cpu Процессор'],
  ['Цвета и память','colors Цвета через запятую','variants Варианты памяти · до 5 строк'],
  ['Гарантии и комплектация','one Гарантия на год, ₽','three На три года, ₽','modules Комплектация модулей'],
- ['Артикул и QR-код','sku Артикул','org Организация','auto Составлять QR-код из артикула, даты и организации','qr Текст или ссылка для QR-кода','warn Показывать предупреждение о RuStore','notice Текст предупреждения'],
+ ['Артикул и QR-код','sku Артикул','org Организация','auto Обновлять QR-код автоматически после правок','third Поле 3 · Мт. (предп.)','last Поле 6 · из QR','qr Содержимое QR-кода','warn Показывать предупреждение о RuStore','notice Текст предупреждения'],
  ['Подписи на ценнике','saleLabel Цена по акции','regLabel Обычная цена','cashLabel Кешбэк','colorLabel Цвета','monthLabel Платёж','oneLabel Гарантия на год','threeLabel Гарантия на три года']
 ]
 let list=[blank()],index=0,controls={},ready=false
@@ -10719,6 +10720,8 @@ function createTicket(d,scanned=false){
  if(scanned){
   const title=el('scanTitle')
   title.textContent=[d.brand,d.model,d.gb&&[d.ram,d.gb].filter(Boolean).join('/')+' '+d.unit,d.colors,'· '+d.sku].filter(Boolean).join(' ')
+  if(d.shopQR)title.textContent+=' · Цены и кешбэк из QR. Проверьте перед печатью.'
+  if(d.unrecognizedQR)title.textContent+=' · Формат QR отличается. Введите цены вручную.'
   title.hidden=false
   title.scrollIntoView({block:'start'})
   return
@@ -10730,6 +10733,29 @@ function getProducts(){
  const data=panel.getTicketData?.()||lastData||JSON.parse(document.getElementById('promo-raw').textContent)
  if(data!==lastData){products=catalogue.build(data);lastData=data}
  return products
+}
+function shopFields(raw){
+ const parts=String(raw).trim().split(';').map(v=>v.trim())
+ if(parts.length!==6||!/^\d{4}-\d{4}$/.test(parts[0])||!parts[3].endsWith('%'))return null
+ parts[3]=parts[3].slice(0,-1).trim()
+ if(parts.slice(1).some(v=>!/^\d{1,10}(?:[.,]\d{1,2})?$/.test(v)))return null
+ const [sku,sale,third,cash,price,last]=parts.map(v=>v.replace(',','.'))
+ if(Number(cash)>100)return null
+ const readable=v=>Number(v)?String(Number(v)).replace('.',','):''
+ return {sku,sale:readable(sale),price:readable(price),cash:readable(cash),shopQR:true,third,last,sourceQR:raw.trim()}
+}
+function ticketPayload(d){
+ if(!d.auto)return d.qr
+ if(!d.shopQR)return [d.sku,dateText(d.date),d.org].filter(Boolean).join(' ')
+ if(!/^\d{4}-\d{4}$/.test(d.sku.trim()))throw Error('Проверьте артикул для QR. Пример — 3103-7695.')
+ function decimal(value,label,unit=''){
+  let s=String(value??'').replace(/\s/g,'').replace(',','.')
+  if(unit&&s.endsWith(unit))s=s.slice(0,-1)
+  if(!s)return '0.00'
+  if(!/^\d{1,10}(?:\.\d{1,2})?$/.test(s)||unit==='%'&&Number(s)>100)throw Error('Проверьте поле «'+label+'». Введите число с точностью до сотых.')
+  return Number(s).toFixed(2)
+ }
+ return [d.sku.trim(),decimal(d.sale,'Цена по акции','₽'),decimal(d.third,'Поле 3'),decimal(d.cash,'Кешбэк','%')+'%',decimal(d.price,'Обычная цена','₽'),decimal(d.last,'Поле 6')].join(';')
 }
 function readSku(raw){
  const s=String(raw||'').trim()
@@ -10752,14 +10778,14 @@ async function photoCodes(source,w,h,alive){
  for(let j=0;j<=ny;j++){
   if(!alive())return []
   for(let i=0;i<=nx;i++){
-   const code=readSku(decodeArea(source,i*(w-side)/(nx||1),j*(h-side)/(ny||1),Math.min(w,side),Math.min(h,side),760))
-   if(code)found.add(code)
+   const code=decodeArea(source,i*(w-side)/(nx||1),j*(h-side)/(ny||1),Math.min(w,side),Math.min(h,side),760)
+   if(readSku(code))found.add(code.trim())
   }
   await new Promise(resolve=>setTimeout(resolve,0))
  }
  if(!found.size){
-  const code=readSku(decodeArea(source,0,0,w,h,1500))
-  if(code)found.add(code)
+  const code=decodeArea(source,0,0,w,h,1500)
+  if(readSku(code))found.add(code.trim())
  }
  return [...found]
 }
@@ -10772,21 +10798,29 @@ function stopScan(close=true){
  scanBox.hidden=close;options.replaceChildren();el('fallback').hidden=true
  el('camera').setAttribute('aria-expanded',String(!close))
 }
-function scanResult(codes){
+function scanResult(raws){
+ const codes=raws.map(readSku),values=raws.map(shopFields)
  stopScan(false)
  const matches=codes.map(id=>getProducts().find(p=>p.sku===id))
- function use(p){
+ function use(p,i=0){
   stopScan()
-  const d=record(p)
+  const d=p?record(p):blank()
+  if(values[i])Object.assign(d,values[i])
+  else if(raws[i].includes(';'))d.unrecognizedQR=true
   d.colors=''
   createTicket(d,true)
  }
  if(codes.length===1&&matches[0])return use(matches[0])
- note.textContent=!codes.length?'QR ценника не распознан. Попробуйте более крупное фото.':codes.length===1?'Артикул '+codes[0]+' не найден в базе. Проверьте его или обновите базу акций.':'На фото несколько ценников. Выберите товар.'
+ note.textContent=!codes.length?'QR ценника не распознан. Попробуйте более крупное фото.':codes.length===1?'Артикул '+codes[0]+' не найден в базе. '+(values[0]?'Можно перенести данные QR и указать модель вручную.':'Проверьте его или обновите базу акций.'):'На фото несколько ценников. Выберите товар.'
  matches.forEach((p,i)=>{
   const b=document.createElement('button')
   b.textContent=codes[i]+' · '+(p?[p.brand,p.model,[p.ram,p.gb].filter(Boolean).join('/')+(p.gb?p.unit:''),p.colors].filter(Boolean).join(' '):'Нет в базе')
-  b.disabled=!p;b.onclick=()=>use(p);options.append(b)
+  if(values[i]){
+   if(!p)b.textContent=codes[i]+' · Создать без модели'
+   const amounts=[values[i].sale,values[i].price].filter(Boolean)
+   if(amounts.length)b.textContent+=' · '+amounts.join(' / ')+' ₽'
+  }
+  b.disabled=!p&&!values[i];b.onclick=()=>use(p,i);options.append(b)
  })
 }
 function cameraFallback(message){
@@ -10816,7 +10850,7 @@ el('camera').onclick=async()=>{
     try{raw=decodeArea(video,(w-side)/2,(h-side)/2,side,side,640)}catch{}
     if(raw){
      const id=readSku(raw)
-     if(id){scanResult([id]);return}
+     if(id){scanResult([raw.trim()]);return}
      note.textContent='В этом QR нет артикула. Наведите камеру на код ценника.'
     }
    }
@@ -10935,13 +10969,19 @@ function update(){
  calendar.value=d.date
  dateError.textContent=d.date?'':'Введите существующую дату в формате ДД.ММ.ГГГГ'
  controls.qr.disabled=d.auto
- controls.qr.value=d.auto?[d.sku,d.date.split('-').reverse().join('.'),d.org].filter(Boolean).join(' '):d.qr
+ for(const k of ['third','last']){
+  extraLabels[k].hidden=!d.shopQR
+  controls[k].disabled=!d.auto
+ }
+ originalNote.hidden=!d.shopQR
+ originalNote.textContent=d.shopQR?'Исходный QR — '+d.sourceQR+'\n'+(d.auto?'Цены и кешбэк берутся из раздела «Цены и акция». Пустые значения записываются как 0.00. Поля 3 и 6 сохраняются отдельно.':'Ручной QR. Изменения цен в него не переносятся.'):''
+ try{controls.qr.value=ticketPayload(d)}catch{controls.qr.value=''}
  controls.notice.disabled=!d.warn
  let status='Сохранено'
  try{localStorage.setItem(key,JSON.stringify({list,index,size}))}catch{status='Без сохранения'}
  el('count').textContent=list.length+' шт. · '+Math.ceil(list.length/9)+' л. · '+status
  error.textContent=''
- if(ready)try{draw(el('canvas'),d);thumbnail(active,el('canvas'))}catch(e){error.textContent=e.message;active.thumb.width=132;active.painted=false}
+ if(ready)try{draw(el('canvas'),d);thumbnail(active,el('canvas'))}catch(e){el('canvas').width=1;error.textContent=e.message;active.thumb.width=132;active.painted=false}
 }
 function refresh(){
  const buttons=list.map((item,i)=>ticket(item,i).button)
@@ -10954,10 +10994,13 @@ function refresh(){
   })
   temp.width=1
  }
- for(let [k,input] of Object.entries(controls))input[input.type==='checkbox'?'checked':'value']=current()[k]
+ for(let [k,input] of Object.entries(controls))input[input.type==='checkbox'?'checked':'value']=current()[k]??''
  controls.date.value=dateText(current().date)
  update()
 }
+const extraLabels={}
+const originalNote=document.createElement('small')
+originalNote.className='full'
 for(let [i,[title,...fields]] of groups.entries()){
  let section=document.createElement('details');section.open=i<2
  section.innerHTML='<summary>'+title+'</summary><div class="fields"></div>'
@@ -10965,9 +11008,10 @@ for(let [i,[title,...fields]] of groups.entries()){
  for(let spec of fields){
   let [k,...words]=spec.split(' '),label=document.createElement('label')
   label.textContent=words.join(' ')
-  let multi=['offer','rules','variants','modules','notice'].includes(k)
+  let multi=['offer','rules','variants','modules','notice','qr'].includes(k)
   let input=controls[k]=document.createElement(multi?'textarea':'input')
   input.name=k
+  if(k==='third'||k==='last'){extraLabels[k]=label;input.inputMode='decimal'}
   if(multi||['org','model','colors','qr','monthLabel','oneLabel','threeLabel'].includes(k))label.className='full'
   if(typeof sample[k]==='boolean'){input.type='checkbox';label.className='check full';label.prepend(input)}
   else{
@@ -11006,11 +11050,12 @@ for(let [i,[title,...fields]] of groups.entries()){
   }
   input.oninput=()=>{
    current()[k]=input.type==='checkbox'?input.checked:input.value
-   if(k==='auto'&&!input.checked&&!current().qr)current().qr=controls.qr.value
+   if(k==='auto'&&!input.checked&&(current().shopQR||!current().qr))current().qr=controls.qr.value
    update()
   }
   section.lastChild.append(label)
  }
+ if(i===5)section.lastChild.append(originalNote)
  let hint=['','Без акции оставьте поле акционной цены пустым.','Проверьте характеристики для своей версии устройства. Камеры указаны в Мп, через / — фронтальная. Диагональ в дюймах, батарея в мАч.','Каждый вариант с новой строки. Пример: 128 Гб | от 12 990 ₽ | от 14 990 ₽','','Для своего текста снимите отметку автозаполнения.'][i]
  if(hint){let p=document.createElement('small');p.textContent=hint;p.className='full';section.lastChild.append(p)}
 }
