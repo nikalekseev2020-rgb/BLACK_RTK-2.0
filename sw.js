@@ -3,8 +3,8 @@ const base=self.registration.scope, key='rtk-pwa-1:'+base
 const path=f=>new URL(f,base).href
 const home=path('index.html'),stage=path('.rtk-next'),assets=['manifest.json','icon-192.png','icon-512.png'].map(path)
 const open=()=>caches.open(key)
-async function request(url){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),45000)
+async function request(url,timeout=45000){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout)
  try{
   const r=await fetch(url,{cache:'no-store',redirect:'error',signal:ctrl.signal})
   if(!r.ok)throw Error('HTTP '+r.status)
@@ -12,7 +12,7 @@ async function request(url){
  }finally{clearTimeout(timer)}
 }
 async function metadata(){
- const m=JSON.parse(new TextDecoder().decode(await request(path('version.json')+'?t='+Date.now())))
+ const m=JSON.parse(new TextDecoder().decode(await request(path('version.json')+'?t='+Date.now(),2850)))
  if(!/^\d+(\.\d+){1,3}$/.test(m.version)||!/^([a-f0-9]{64})$/.test(m.sha256)||!Array.isArray(m.changes))throw Error('Invalid metadata')
  return m
 }
@@ -27,10 +27,6 @@ async function seed(){
  const c=await open()
  const current=version(await c.match(home))
  if(!current)await c.put(home,await download(await metadata()))
- else if(current.version==='11.0'&&!current.build){
-  const m=await metadata()
-  if(m.version==='11.0'&&m.build===2)await c.put(home,await download(m))
- }
  await Promise.all(assets.map(async url=>{
   const r=await fetch(url+'?v=108',{cache:'reload'})
   if(r.ok)await c.put(url,r)
@@ -53,12 +49,13 @@ function newer(a,b){
 function ahead(a,b){
  return newer(a.version,b.version)||(a.version===b.version&&(a.build||1)>(b.build||1))
 }
-async function job(msg){
+async function job(msg,port){
  const c=await open()
  let current=version(await c.match(home)),next=version(await c.match(stage)),failed=false
  if(msg.action==='check'){
   try{
    const m=await metadata()
+   if(msg.probe&&current&&ahead(m,current)&&ahead(m,msg)&&next?.sha256!==m.sha256)port.postMessage({found:m})
    if(!current||ahead(m,current)){
     if(!next||next.sha256!==m.sha256)await c.put(stage,await download(m))
     next=m
@@ -81,6 +78,6 @@ let queue=Promise.resolve()
 self.addEventListener('message',event=>{
  const port=event.ports[0],m=event.data
  if(!port||!['status','check','apply'].includes(m?.action))return
- queue=queue.then(()=>job(m)).then(data=>port.postMessage(data),()=>port.postMessage({error:true})).catch(()=>{})
+ queue=queue.then(()=>job(m,port)).then(data=>port.postMessage(data),()=>port.postMessage({error:true})).catch(()=>{})
  event.waitUntil(queue)
 })
