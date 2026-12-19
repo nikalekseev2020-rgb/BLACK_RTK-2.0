@@ -25,7 +25,12 @@ async function download(m){
 }
 async function seed(){
  const c=await open()
- if(!await c.match(home))await c.put(home,await download(await metadata()))
+ const current=version(await c.match(home))
+ if(!current)await c.put(home,await download(await metadata()))
+ else if(current.version==='11.0'&&!current.build){
+  const m=await metadata()
+  if(m.version==='11.0'&&m.build===2)await c.put(home,await download(m))
+ }
  await Promise.all(assets.map(async url=>{
   const r=await fetch(url+'?v=108',{cache:'reload'})
   if(r.ok)await c.put(url,r)
@@ -45,13 +50,16 @@ function newer(a,b){
  for(let i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)
  return false
 }
+function ahead(a,b){
+ return newer(a.version,b.version)||(a.version===b.version&&(a.build||1)>(b.build||1))
+}
 async function job(msg){
  const c=await open()
  let current=version(await c.match(home)),next=version(await c.match(stage)),failed=false
  if(msg.action==='check'){
   try{
    const m=await metadata()
-   if(!current||newer(m.version,current.version)){
+   if(!current||ahead(m,current)){
     if(!next||next.sha256!==m.sha256)await c.put(stage,await download(m))
     next=m
     if(!current){
@@ -62,12 +70,12 @@ async function job(msg){
   }catch{failed=true}
  }
  if(msg.action==='apply'&&current?.sha256!==msg.hash){
-  if(!next||next.sha256!==msg.hash||current&&!newer(next.version,current.version))throw Error('Release changed')
+  if(!next||next.sha256!==msg.hash||current&&!ahead(next,current))throw Error('Release changed')
   await c.put(home,await c.match(stage));current=next;next=null
   await c.delete(stage).catch(()=>{})
  }
- const ready=next&&(!current||newer(next.version,current.version))?next:current
- return {offline:!!current,available:ready&&newer(ready.version,msg.version)?ready:null,failed}
+ const ready=next&&(!current||ahead(next,current))?next:current
+ return {offline:!!current,available:ready&&ahead(ready,msg)?ready:null,failed}
 }
 let queue=Promise.resolve()
 self.addEventListener('message',event=>{
