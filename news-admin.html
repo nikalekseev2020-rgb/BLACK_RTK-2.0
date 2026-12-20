@@ -1,0 +1,168 @@
+<!doctype html><html lang="ru" data-d="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Объявления · BLACK RTK</title>
+<style>
+:root{--d-link:#c71631;--d-text:#181c26;--d-soft:#f1f3f7;--d-surface:white;--d-muted:#626a7e;--d-line:#e0e3eb}
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:24px 16px 60px;font:15px/1.45 system-ui,sans-serif;background:#f2f4f8;color:var(--d-text)}
+header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:19px}.brand{font-weight:900;font-size:12px;letter-spacing:.7px;color:var(--d-link)}
+main{display:grid;grid-template-columns:1.23fr 1fr;gap:18px;align-items:start}.block{border:1px solid var(--d-line);background:white;padding:18px;border-radius:22px;margin-bottom:14px}
+button,.file,a.link{border:none;border-radius:13px;background:var(--d-soft);color:var(--d-link);padding:11px 14px;min-height:44px;cursor:pointer;font:600 15px system-ui;text-align:center;text-decoration:none}
+button.main{background:#d71433;color:white}button.dark{background:#181c26;color:white}
+.bar>*{flex:auto}label{display:block;font-size:14px;font-weight:600;margin:12px 0 0}.file{display:block;margin:0}
+input,textarea,select{box-sizing:border-box;font:16px system-ui;border:1px solid #dce0e7;border-radius:12px;background:#f7f8fb;width:100%;min-width:0;padding:11px;color:inherit;margin-top:5px}
+input:focus,textarea:focus,select:focus{outline:2px solid #d71433}textarea{resize:vertical;min-height:105px}
+small,p,summary{color:var(--d-muted);font-size:14px}p{margin:9px 0 12px}summary{cursor:pointer;padding:11px 0}
+#entries{display:grid;gap:6px;margin:12px 0}#entries button{text-align:left;overflow-wrap:anywhere;color:var(--d-text);border:2px solid transparent}#entries button[aria-pressed=true]{border-color:var(--d-link);background:white;color:var(--d-link)}
+#entries small{display:block;font-weight:400;margin-top:3px}#status{margin-bottom:12px;color:var(--d-link);font-weight:600}
+#status:empty{display:none}.hint{font-weight:600;font-size:13px;letter-spacing:.3px;color:#555e72}#preview{padding:15px 0}
+#publish:disabled{opacity:.45}#draft{margin-top:10px}.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dates label{min-width:0}
+#adminToken{margin:12px 0}#adminToken button{width:100%;margin-top:10px}
+@media(max-width:760px){main{display:block}.dates{grid-template-columns:1fr}header{gap:14px}body{padding:16px 12px 48px}.block{padding:15px}}
+#rtk-news{display:none;text-align:left;color:var(--d-text);font:15px/1.42 LabelText,Arial,sans-serif}
+html[data-d=home] #rtk-news:not([hidden]){display:block;margin:14px 0 0}
+#rtk-news article{--tone:var(--d-link);padding:16px 17px 14px;border-radius:21px;background:var(--d-surface);border:1px solid var(--d-line);box-shadow:0 4px 16px #10132406;overflow:hidden;overflow-wrap:anywhere;touch-action:pan-y pinch-zoom}
+#rtk-news article[data-level=important]{--tone:#a65300}
+#rtk-news article[data-level=urgent]{--tone:#ce1639}
+.dark-theme #rtk-news article[data-level=important]{--tone:#ffc16a}
+.dark-theme #rtk-news article[data-level=urgent]{--tone:#ff8fa0}
+#rtk-news .nr-top,#rtk-news .nr-bottom{display:flex;align-items:center;gap:8px}
+#rtk-news .nr-top{margin:-5px -5px 8px 0;color:var(--tone);font:14px LabelMedium,Arial,sans-serif}
+#rtk-news .nr-top b{flex:1}
+#rtk-news button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--d-soft);color:var(--d-link);padding:0;cursor:pointer}
+#rtk-news .nr-top button{color:var(--d-muted)}
+#rtk-news svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#rtk-news h3{font:20px/1.16 LabelMedium,Arial,sans-serif;letter-spacing:-.35px;margin:0 0 6px}
+#rtk-news p{margin:0;white-space:pre-wrap}
+#rtk-news img{display:block;width:100%;max-height:215px;object-fit:contain;background:var(--d-soft);border-radius:14px;margin:10px 0}
+#rtk-news .nr-bottom{margin-top:12px}
+#rtk-news a{color:var(--d-link);font:15px LabelMedium,Arial,sans-serif;text-decoration:none}
+#rtk-news .nr-bottom span{color:var(--d-muted);font-size:13px}
+#rtk-news .nr-bottom button:first-of-type{margin-left:auto}
+
+</style></head><body>
+<header><div><div class="brand">BLACK RTK</div><h1>Объявления</h1></div><div class="bar"><button id="load">Загрузить с GitHub</button><button id="add" class="main">＋ Создать</button></div></header>
+<div id="status" role="status"></div>
+<main><div>
+<div class="block"><h2>Публикации</h2><div id="entries"></div><small>Вверху списка — первое объявление на главной.</small></div>
+<div class="block" id="edit" hidden><div class="bar"><h2>Редактор</h2><button id="up">↑ Выше</button><button id="remove">Удалить</button></div>
+<label>Уровень важности<select id="level"><option value="info">Информация</option><option value="important">Важное</option><option value="urgent">Срочно</option></select></label>
+<label>Заголовок<input id="title" maxlength="100"></label>
+<label>Текст<textarea id="body" maxlength="900"></textarea></label>
+<div class="dates"><label>Начало показа<input type="datetime-local" id="start"></label><label>Окончание<input type="datetime-local" id="end"></label></div>
+<p>Московское время. Пустые даты означают показ без ограничений.</p>
+<label>Ссылка «Подробнее»<input id="url" type="url" placeholder="https://"></label>
+<label>Ссылка на изображение<input id="image" type="url" placeholder="https://"></label>
+<small id="draft"></small></div></div>
+<aside><div id="preview"><div class="hint">ПРЕДПРОСМОТР</div><section id="rtk-news" hidden></section><p id="note"></p></div>
+<div class="block"><h2>Публикация</h2>
+<p>Объявления видны всем, у кого есть ссылка. Не размещайте внутренние данные и персональную информацию.</p>
+<div class="bar"><button id="copy" class="dark">Скопировать</button><button id="download">Скачать news.json</button></div>
+<p>Скопируйте весь список, откройте файл на GitHub, замените его текст и нажмите Commit changes. Для очистки главной опубликуйте пустой список [].</p>
+<div class="bar"><a class="link" href="https://github.com/nikalekseev2020-rgb/BLACK_RTK-2.0/edit/main/news.json" target="_blank" rel="noopener">Открыть news.json на GitHub ↗</a></div>
+<details id="adminToken" hidden><summary>Прямая публикация из локального файла</summary>
+<p>Сначала загрузите список с GitHub. Нужен временный fine-grained token только для BLACK_RTK-2.0 с разрешением Contents — Read and write. Он даёт запись во весь репозиторий. Редактор отправляет его только в API GitHub и очищает поле после запроса.</p>
+<input id="token" type="password" aria-label="Токен GitHub" autocomplete="off" placeholder="Токен GitHub"><button id="publish" class="main">Опубликовать на GitHub</button></details>
+<details><summary>Импорт списка из файла</summary><label class="file">Выбрать news.json<input id="file" type="file" accept=".json,application/json" hidden></label></details>
+<textarea id="manual" hidden readonly aria-label="Текст для копирования"></textarea>
+<p id="result" role="status"></p></div></aside></main>
+<script>
+'use strict';
+const levels={info:'Информация',important:'Важное',urgent:'Срочно'}
+const node=(parent,tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;parent.append(n);return n}
+function clean(items){
+ if(!Array.isArray(items)||items.length>50)throw Error('Допускается до 50 объявлений')
+ const ids=new Set()
+ return items.map(row=>{
+  const a={}
+  for(const [k,len] of Object.entries({id:80,title:100,body:900,level:10,start:16,end:16,url:1500,image:1500})){
+   const v=row[k]??''
+   if(typeof v!=='string'||v.length>len)throw Error('Проверьте длину полей')
+   a[k]=v.trim()
+  }
+  if(!/^[\w-]+$/.test(a.id)||ids.has(a.id)||!Object.hasOwn(levels,a.level))throw Error('Проверьте формат объявления')
+  ids.add(a.id)
+  for(const v of [a.url,a.image])if(v&&!/^https:\/\/[^\s]+$/i.test(v))throw Error('Ссылки должны начинаться с https://')
+  for(const v of [a.start,a.end])if(v&&(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v)||!Number.isFinite(ms(v))))throw Error('Проверьте дату')
+  if(a.start&&a.end&&ms(a.start)>=ms(a.end))throw Error('Окончание должно быть позже начала')
+  return a
+ }).filter(a=>a.title||a.body)
+}
+const ms=v=>Date.parse(v+':00+03:00')
+const live=a=>(!a.start||ms(a.start)<=Date.now())&&(!a.end||ms(a.end)>Date.now())
+function render(box,items,index,move,dismiss){
+ box.replaceChildren();const a=items[index];box.hidden=!a;if(!a)return
+ const card=node(box,'article');card.dataset.level=a.level
+ const icon=(el,path)=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');p.setAttribute('d',path);svg.append(p);el.append(svg)}
+ const button=(parent,label,path,fn)=>{const b=node(parent,'button');b.type='button';b.setAttribute('aria-label',label);icon(b,path);b.onclick=fn}
+ const top=node(card,'div','','nr-top')
+ icon(top,'M4 10a3 3 0 0 0 0 6h4l12 4V4L8 10H4M8 10v6m-3 0 1 5h3l-1-5')
+ node(top,'b',levels[a.level])
+ if(dismiss)button(top,'Закрыть объявление','M6 6l12 12M18 6 6 18',dismiss)
+ if(a.title)node(card,'h3',a.title)
+ if(a.image){const im=node(card,'img');im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.src=a.image}
+ if(a.body)node(card,'p',a.body)
+ if(items.length>1||a.url){
+  const foot=node(card,'div','','nr-bottom')
+  if(a.url){const l=node(foot,'a','Подробнее →');l.href=a.url;l.rel='noopener noreferrer';l.target='_blank'}
+  if(items.length>1){
+   button(foot,'Предыдущее объявление','M15 6l-6 6 6 6',()=>move(-1))
+   node(foot,'span',(index+1)+' из '+items.length)
+   button(foot,'Следующее объявление','M9 6l6 6-6 6',()=>move(1))
+   let start
+   card.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+   card.ontouchend=e=>{if(!start)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(end.clientY-start.clientY))move(dx<0?1:-1);start=null}
+  }
+ }
+}
+
+const $=id=>document.getElementById(id),api='https://api.github.com/repos/nikalekseev2020-rgb/BLACK_RTK-2.0/contents/news.json'
+const fields=['level','title','body','url','image','start','end'],local=location.protocol==='file:'
+let rows=[],i=-1,dirty=false,sha='',busy=false
+function msg(text){$('status').textContent=$('result').textContent=text}
+function state(a){return !(a.title.trim()||a.body.trim())?'Пусто':ms(a.start)>Date.now()?'Запланировано':ms(a.end)<=Date.now()?'Показ завершён':'Показывается в заданный период'}
+function list(){
+ const box=$('entries');box.replaceChildren()
+ if(!rows.length)node(box,'p','Список пуст. На главной останутся только инструменты.')
+ rows.forEach((a,j)=>{const b=node(box,'button',a.title.trim()||a.body.trim().slice(0,65)||'Новое объявление');node(b,'small',levels[a.level]+' · '+state(a));b.setAttribute('aria-pressed',j===i);b.onclick=()=>select(j)})
+}
+function preview(){
+ const a=rows[i],box=$('rtk-news');box.hidden=true;box.replaceChildren()
+ $('note').textContent='Без активных объявлений главная выглядит как обычно.'
+ if(!a)return
+ try{const items=clean([a]);render(box,items,0,null,null);if(items.length)$('note').textContent=state(a)+' · МСК'}catch(e){$('note').textContent=e.message}
+}
+function select(j){i=j;$('edit').hidden=i<0;list();if(i>=0)fields.forEach(k=>$(k).value=rows[i][k]);preview()}
+function change(){dirty=true;$('manual').hidden=true;msg('Есть неопубликованные изменения.');list();preview()}
+fields.forEach(k=>$(k).oninput=()=>{rows[i][k]=$(k).value;change()})
+$('add').onclick=()=>{if(rows.length>=50)return msg('Максимум 50 объявлений');rows.unshift({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),level:'info',title:'',body:'',start:'',end:'',url:'',image:''});select(0);change();$('title').focus()}
+$('up').onclick=()=>{if(i>0){rows.splice(i-1,0,rows.splice(i,1)[0]);select(i-1);change()}}
+$('remove').onclick=()=>{if(confirm('Удалить объявление из списка?')){rows.splice(i,1);select(Math.min(i,rows.length-1));change()}}
+function replace(data,hash){rows=clean(data);sha=hash;dirty=!hash;select(rows.length?0:-1);$('manual').hidden=true;msg(hash?'Список загружен из GitHub.':'Файл открыт. Изменения ещё не опубликованы.')}
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||dirty&&!confirm('Заменить текущий список?'))return;try{replace(JSON.parse(await f.text()),'')}catch{msg('Проверьте формат файла.')}}
+$('load').onclick=async()=>{
+ if(busy||dirty&&!confirm('Заменить неопубликованные изменения списком с GitHub?'))return
+ busy=true;msg('Загрузка…');const before=JSON.stringify(rows)
+ try{const res=await fetch(api+'?ref=main',{cache:'no-store',redirect:'error'});if(!res.ok)throw Error();const data=await res.json()
+ if(before!==JSON.stringify(rows))return msg('Во время загрузки список изменился. Ваши правки сохранены в редакторе.')
+ replace(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.content),c=>c.charCodeAt(0)))),data.sha)
+ }catch{msg('Не удалось загрузить news.json. Проверьте подключение или откройте файл вручную.')}finally{busy=false}
+}
+function output(){const items=clean(rows);if(items.length!==rows.length)throw Error('Заполните заголовок или текст каждого объявления либо удалите пустые строки.');return JSON.stringify(items,null,2)+'\n'}
+$('download').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output()],{type:'application/json'}));a.download='news.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg('Загрузите скачанный файл в корень репозитория.')}catch(e){msg(e.message)}}
+$('copy').onclick=async()=>{let txt;try{txt=output();await navigator.clipboard.writeText(txt);msg('Скопировано. Замените содержимое news.json на GitHub.')}catch(e){if(!txt)return msg(e.message);$('manual').hidden=false;$('manual').value=txt;$('manual').select();msg('Скопируйте выделенный текст вручную.')}}
+$('adminToken').hidden=!local
+$('publish').onclick=async()=>{
+ if(!local||busy)return
+ if(!sha)return msg('Сначала загрузите текущий список с GitHub.')
+ const token=$('token').value.trim();if(!token)return msg('Введите токен GitHub.')
+ let text;try{text=output()}catch(e){return msg(e.message)}
+ if(!confirm('Обновить публичный файл news.json в BLACK_RTK-2.0? Объявлений в списке — '+rows.length))return
+ $('token').value='';busy=true;$('publish').disabled=true
+ const before=JSON.stringify(rows)
+ try{
+  const content=btoa(Array.from(new TextEncoder().encode(text),v=>String.fromCharCode(v)).join(''))
+  const res=await fetch(api,{method:'PUT',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Обновить объявления BLACK RTK',branch:'main',sha,content})})
+  if(!res.ok)return msg(res.status===409?'Файл уже изменён. Сохраните свои правки в файл и загрузите список заново.':'GitHub отклонил запрос. Проверьте права и версию файла. Код '+res.status)
+  sha=(await res.json()).content.sha;dirty=before!==JSON.stringify(rows);msg(dirty?'Список отправлен. Есть более новые правки.':'GitHub принял изменения. Дождитесь публикации Pages.')
+ }catch{msg('Проверьте, обновился ли news.json на GitHub.')}finally{busy=false;$('publish').disabled=false}
+}
+select(-1);if(!local)$('load').click()
+</script></body></html>
