@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru" data-d="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Объявления · BLACK RTK</title>
+<!doctype html><html lang="ru" data-d="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6KFOkjlNfFxrKxwNSRzMFJGATr/rJeu22i+aUxzb7wI='; style-src 'unsafe-inline'; img-src https:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Объявления · BLACK RTK</title>
 <style>
 :root{--d-link:#c71631;--d-text:#181c26;--d-soft:#f1f3f7;--d-surface:white;--d-muted:#626a7e;--d-line:#e0e3eb}
 *{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:24px 16px 60px;font:15px/1.45 system-ui,sans-serif;background:#f2f4f8;color:var(--d-text)}
@@ -37,8 +37,9 @@ html[data-d=home] #rtk-news:not([hidden]){display:block;margin:14px 0 0}
 #rtk-news .nr-bottom span{color:var(--d-muted);font-size:13px}
 #rtk-news .nr-bottom button:first-of-type{margin-left:auto}
 
+#direct[hidden]{display:none}#direct small{display:block;margin:7px 0 14px}#publish{width:100%;min-height:50px;font-size:17px}#direct a{display:block}#result{color:var(--d-link);font-weight:600}#result:empty{display:none}summary{font-weight:600}details{border-top:1px solid var(--d-line);margin-top:10px}#direct summary{color:var(--d-link)}#direct input{font-family:system-ui}#direct input:focus{outline-offset:1px}#status{font-size:14px}#direct #publish:disabled{cursor:wait}
 </style></head><body>
-<header><div><div class="brand">BLACK RTK</div><h1>Объявления</h1></div><div class="bar"><button id="load">Загрузить с GitHub</button><button id="add" class="main">＋ Создать</button></div></header>
+<header><div><div class="brand">BLACK RTK</div><h1>Объявления</h1></div><div class="bar"><button id="load">Обновить список</button><button id="add" class="main">＋ Создать</button></div></header>
 <div id="status" role="status"></div>
 <main><div>
 <div class="block"><h2>Публикации</h2><div id="entries"></div><small>Вверху списка — первое объявление на главной.</small></div>
@@ -54,15 +55,22 @@ html[data-d=home] #rtk-news:not([hidden]){display:block;margin:14px 0 0}
 <aside><div id="preview"><div class="hint">ПРЕДПРОСМОТР</div><section id="rtk-news" hidden></section><p id="note"></p></div>
 <div class="block"><h2>Публикация</h2>
 <p>Объявления видны всем, у кого есть ссылка. Не размещайте внутренние данные и персональную информацию.</p>
-<div class="bar"><button id="copy" class="dark">Скопировать</button><button id="download">Скачать news.json</button></div>
+<div id="direct" hidden>
+<label for="token">Ключ доступа GitHub</label>
+<input id="token" type="password" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Вставьте временный токен">
+<small>Ключ отправляется только в GitHub и очищается после отправки.</small>
+<button class="main" id="publish">Опубликовать</button>
+<details><summary>Как получить ключ</summary>
+<p>Создайте fine-grained token на короткий срок. Выберите Only select repositories → BLACK_RTK-2.0. В разделе Repository permissions укажите Contents → Read and write. Остальные разрешения оставьте по умолчанию.</p>
+<p>Ключ позволяет менять файлы всего репозитория. Храните его в менеджере паролей. Не публикуйте ключ и никому его не передавайте.</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="link">Создать ключ в GitHub ↗</a></details></div>
+<p id="result" role="status"></p>
+<details><summary>Другие способы публикации</summary><div class="bar"><button id="copy" class="dark">Скопировать</button><button id="download">Скачать news.json</button></div>
 <p>Скопируйте весь список, откройте файл на GitHub, замените его текст и нажмите Commit changes. Для очистки главной опубликуйте пустой список [].</p>
 <div class="bar"><a class="link" href="https://github.com/nikalekseev2020-rgb/BLACK_RTK-2.0/edit/main/news.json" target="_blank" rel="noopener">Открыть news.json на GitHub ↗</a></div>
-<details id="adminToken" hidden><summary>Прямая публикация из локального файла</summary>
-<p>Сначала загрузите список с GitHub. Нужен временный fine-grained token только для BLACK_RTK-2.0 с разрешением Contents — Read and write. Он даёт запись во весь репозиторий. Редактор отправляет его только в API GitHub и очищает поле после запроса.</p>
-<input id="token" type="password" aria-label="Токен GitHub" autocomplete="off" placeholder="Токен GitHub"><button id="publish" class="main">Опубликовать на GitHub</button></details>
-<details><summary>Импорт списка из файла</summary><label class="file">Выбрать news.json<input id="file" type="file" accept=".json,application/json" hidden></label></details>
+</details><details><summary>Импорт списка из файла</summary><label class="file">Выбрать news.json<input id="file" type="file" accept=".json,application/json" hidden></label></details>
 <textarea id="manual" hidden readonly aria-label="Текст для копирования"></textarea>
-<p id="result" role="status"></p></div></aside></main>
+</div></aside></main>
 <script>
 'use strict';
 const levels={info:'Информация',important:'Важное',urgent:'Срочно'}
@@ -116,6 +124,12 @@ function render(box,items,index,move,dismiss){
 const $=id=>document.getElementById(id),api='https://api.github.com/repos/nikalekseev2020-rgb/BLACK_RTK-2.0/contents/news.json'
 const fields=['level','title','body','url','image','start','end'],local=location.protocol==='file:'
 let rows=[],i=-1,dirty=false,sha='',busy=false
+const trusted=window.top===window.self&&(local||(location.origin==='https://nikalekseev2020-rgb.github.io'&&location.pathname==='/BLACK_RTK-2.0/news-admin.html'))
+function lock(value){busy=value;for(const id of ['publish','load','file'])$(id).disabled=value}
+window.addEventListener('pagehide',()=>{$('token').value=''})
+function clearToken(){ $('token').value='' }
+window.addEventListener('pageshow',clearToken)
+
 function msg(text){$('status').textContent=$('result').textContent=text}
 function state(a){return !(a.title.trim()||a.body.trim())?'Пусто':ms(a.start)>Date.now()?'Запланировано':ms(a.end)<=Date.now()?'Показ завершён':'Показывается в заданный период'}
 function list(){
@@ -139,30 +153,32 @@ function replace(data,hash){rows=clean(data);sha=hash;dirty=!hash;select(rows.le
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||dirty&&!confirm('Заменить текущий список?'))return;try{replace(JSON.parse(await f.text()),'')}catch{msg('Проверьте формат файла.')}}
 $('load').onclick=async()=>{
  if(busy||dirty&&!confirm('Заменить неопубликованные изменения списком с GitHub?'))return
- busy=true;msg('Загрузка…');const before=JSON.stringify(rows)
- try{const res=await fetch(api+'?ref=main',{cache:'no-store',redirect:'error'});if(!res.ok)throw Error();const data=await res.json()
+ lock(true);msg('Загрузка…');const before=JSON.stringify(rows)
+ try{const res=await fetch(api+'?ref=main&t='+Date.now(),{cache:'no-store',redirect:'error'});if(!res.ok)throw Error();const data=await res.json()
  if(before!==JSON.stringify(rows))return msg('Во время загрузки список изменился. Ваши правки сохранены в редакторе.')
  replace(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.content),c=>c.charCodeAt(0)))),data.sha)
- }catch{msg('Не удалось загрузить news.json. Проверьте подключение или откройте файл вручную.')}finally{busy=false}
+ }catch{msg('Не удалось загрузить news.json. Проверьте подключение или откройте файл вручную.')}finally{lock(false)}
 }
 function output(){const items=clean(rows);if(items.length!==rows.length)throw Error('Заполните заголовок или текст каждого объявления либо удалите пустые строки.');return JSON.stringify(items,null,2)+'\n'}
 $('download').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output()],{type:'application/json'}));a.download='news.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg('Загрузите скачанный файл в корень репозитория.')}catch(e){msg(e.message)}}
 $('copy').onclick=async()=>{let txt;try{txt=output();await navigator.clipboard.writeText(txt);msg('Скопировано. Замените содержимое news.json на GitHub.')}catch(e){if(!txt)return msg(e.message);$('manual').hidden=false;$('manual').value=txt;$('manual').select();msg('Скопируйте выделенный текст вручную.')}}
-$('adminToken').hidden=!local
+$('direct').hidden=!trusted
 $('publish').onclick=async()=>{
- if(!local||busy)return
- if(!sha)return msg('Сначала загрузите текущий список с GitHub.')
- const token=$('token').value.trim();if(!token)return msg('Введите токен GitHub.')
+ if(!trusted||busy)return
+ if(!sha)return msg('Сначала нажмите «Обновить список». Убедитесь, что в репозитории есть news.json.')
+ if(!dirty)return msg('Нет изменений для публикации.')
+ const token=$('token').value.trim();if(!/^github_pat_[a-zA-Z0-9_]+$/.test(token)){msg('Введите fine-grained token GitHub.');$('token').focus();return}
  let text;try{text=output()}catch(e){return msg(e.message)}
- if(!confirm('Обновить публичный файл news.json в BLACK_RTK-2.0? Объявлений в списке — '+rows.length))return
- $('token').value='';busy=true;$('publish').disabled=true
+ if(!confirm(rows.length?'Опубликовать список в BLACK RTK? Всего объявлений — '+rows.length+'. Они будут доступны публично.':'Удалить все объявления с главной BLACK RTK?')){clearToken();return}
+ clearToken();lock(true);msg('Публикация…')
  const before=JSON.stringify(rows)
  try{
   const content=btoa(Array.from(new TextEncoder().encode(text),v=>String.fromCharCode(v)).join(''))
-  const res=await fetch(api,{method:'PUT',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Обновить объявления BLACK RTK',branch:'main',sha,content})})
-  if(!res.ok)return msg(res.status===409?'Файл уже изменён. Сохраните свои правки в файл и загрузите список заново.':'GitHub отклонил запрос. Проверьте права и версию файла. Код '+res.status)
-  sha=(await res.json()).content.sha;dirty=before!==JSON.stringify(rows);msg(dirty?'Список отправлен. Есть более новые правки.':'GitHub принял изменения. Дождитесь публикации Pages.')
- }catch{msg('Проверьте, обновился ли news.json на GitHub.')}finally{busy=false;$('publish').disabled=false}
+  const res=await fetch(api,{method:'PUT',redirect:'error',credentials:'omit',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Обновить объявления BLACK RTK',branch:'main',sha,content})})
+  if(!res.ok)return msg(({401:'Ключ недействителен или истёк. Создайте новый ключ.',403:'Проверьте разрешение Contents → Read and write и доступ к ветке main.',404:'Проверьте доступ ключа к BLACK_RTK-2.0 и наличие news.json.',409:'Список уже изменён. Чтобы не потерять правки, скопируйте их и обновите список.',422:'Проверьте версию файла и правила ветки main.'})[res.status]||'GitHub отклонил запрос. Код '+res.status)
+  sha=(await res.json()).content.sha;dirty=before!==JSON.stringify(rows);msg(dirty?'Список отправлен. Есть более новые правки.':'GitHub принял изменения. После публикации сайта открытое приложение проверит объявления в течение двух минут.')
+ }catch{msg('Проверьте, обновился ли news.json на GitHub.')}finally{lock(false)}
 }
-select(-1);if(!local)$('load').click()
+select(-1);$('load').click()
+if(!trusted)$('direct').removeAttribute('open')
 </script></body></html>
