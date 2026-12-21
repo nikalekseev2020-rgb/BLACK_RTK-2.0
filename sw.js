@@ -1,4 +1,4 @@
-// BLACK RTK. Cache only this deployment's application files.
+// Орбита. Cache only this deployment's application files.
 const base=self.registration.scope, key='rtk-pwa-1:'+base
 const path=f=>new URL(f,base).href
 const home=path('index.html'),stage=path('.rtk-next'),assets=['manifest.json','icon-192.png','icon-512.png'].map(path)
@@ -28,7 +28,7 @@ async function seed(){
  const current=version(await c.match(home))
  if(!current)await c.put(home,await download(await metadata()))
  await Promise.all(assets.map(async url=>{
-  const r=await fetch(url+'?v=128',{cache:'reload'})
+  const r=await fetch(url+'?v=130',{cache:'reload'})
   if(r.ok)await c.put(url,r)
  }))
 }
