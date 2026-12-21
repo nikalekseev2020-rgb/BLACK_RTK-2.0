@@ -28,7 +28,7 @@ async function seed(){
  const current=version(await c.match(home))
  if(!current)await c.put(home,await download(await metadata()))
  await Promise.all(assets.map(async url=>{
-  const r=await fetch(url+'?v=108',{cache:'reload'})
+  const r=await fetch(url+'?v=128',{cache:'reload'})
   if(r.ok)await c.put(url,r)
  }))
 }
