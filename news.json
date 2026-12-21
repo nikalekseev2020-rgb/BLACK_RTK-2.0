@@ -1,31 +1,11 @@
 [
   {
-    "id": "mxwe7jaf-h3h48mxwu77",
-    "title": "Тест",
-    "body": "Проверка системы уведомлений",
-    "level": "urgent",
-    "start": "",
-    "end": "",
-    "url": "",
-    "image": ""
-  },
-  {
-    "id": "mxwe6lvi-h22yc1ozezm",
-    "title": "Тест",
-    "body": "Проверка системы уведомлений",
-    "level": "important",
-    "start": "",
-    "end": "",
-    "url": "",
-    "image": ""
-  },
-  {
-    "id": "mxwe3a0t-bq7w3jhns46",
-    "title": "Тест",
-    "body": "Проверка системы уведомлений",
+    "id": "mxwxj2fo-cmpxnhmi52m",
+    "title": "Тестовое уведомление",
+    "body": "",
     "level": "info",
-    "start": "",
-    "end": "",
+    "start": "2026-12-21T11:00",
+    "end": "2026-12-21T23:59",
     "url": "",
     "image": ""
   }
