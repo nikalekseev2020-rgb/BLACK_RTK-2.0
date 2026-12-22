@@ -28,7 +28,7 @@ async function seed(){
  const current=version(await c.match(home))
  if(!current)await c.put(home,await download(await metadata()))
  await Promise.all(assets.map(async url=>{
-  const r=await fetch(url+'?v=130',{cache:'reload'})
+  const r=await fetch(url+'?v=1302',{cache:'reload'})
   if(r.ok)await c.put(url,r)
  }))
 }
@@ -47,6 +47,11 @@ function newer(a,b){
  return false
 }
 function ahead(a,b){
+ // Treat only the withdrawn 13.1 build as older than the restored release.
+ const restored=v=>v.version==='13.0'&&v.build>=2
+ const withdrawn=v=>v.version==='13.1'&&(v.build||1)===1
+ if(restored(a)&&withdrawn(b))return true
+ if(restored(b)&&withdrawn(a))return false
  return newer(a.version,b.version)||(a.version===b.version&&(a.build||1)>(b.build||1))
 }
 async function job(msg,port){
@@ -71,6 +76,7 @@ async function job(msg,port){
   await c.put(home,await c.match(stage));current=next;next=null
   await c.delete(stage).catch(()=>{})
  }
+ if(current?.version==="13.0"&&current.build>=2)await caches.delete("orbita-ocr-131:"+base).catch(()=>{})
  const ready=next&&(!current||ahead(next,current))?next:current
  return {offline:!!current,available:ready&&ahead(ready,msg)?ready:null,failed}
 }
