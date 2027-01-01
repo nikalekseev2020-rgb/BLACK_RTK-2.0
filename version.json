@@ -1,9 +1,9 @@
 {
   "version": "13.15",
-  "build": 2,
+  "build": 3,
   "mandatory": false,
-  "sha256": "91a43cf07af88463b783f76b63912e9d399b5f7734a562e2f39c53376cc1bfed",
+  "sha256": "e89f2e5d1d687b0bca0a0ad69dc14449cb0bb49ef6f1aff4bab6d6669f040833",
   "changes": [
-    "Исправлены скачивание и отправка PDF для ценников без бренда."
+    "Товарный чек можно отправить в формате PDF."
   ]
 }
