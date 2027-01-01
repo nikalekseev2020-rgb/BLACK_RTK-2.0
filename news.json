@@ -1,11 +1,11 @@
 [
   {
-    "id": "mxwxj2fo-cmpxnhmi52m",
-    "title": "Тестовое уведомление",
-    "body": "",
-    "level": "info",
-    "start": "2026-12-21T11:00",
-    "end": "2026-12-21T23:59",
+    "id": "myd0l9sq-6rxevefimc",
+    "title": "Проверка систем",
+    "body": "Вышло обновление для Android",
+    "level": "important",
+    "start": "2027-01-01T16:20",
+    "end": "2027-01-01T17:20",
     "url": "",
     "image": ""
   }
