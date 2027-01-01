@@ -1,10 +1,9 @@
 {
   "version": "13.13",
-  "build": 1,
+  "build": 2,
   "mandatory": false,
-  "sha256": "53d82839a1ab64832283073e91651cde704d8a1589bdbd3d8af1784d55d0a9f3",
+  "sha256": "451c88cecbbed4d10feb2bbce4a219a6eae95ff4d56187731ec7c6fed79ca54a",
   "changes": [
-    "Шаблоны Junior и Junior + можно удалить и создать заново.",
-    "Исправлены отступы и расположение кнопок."
+    "Ценниками и листовками можно поделиться в PDF."
   ]
 }
