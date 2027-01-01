@@ -1,9 +1,9 @@
 {
   "version": "13.15",
-  "build": 3,
+  "build": 7,
   "mandatory": false,
-  "sha256": "e89f2e5d1d687b0bca0a0ad69dc14449cb0bb49ef6f1aff4bab6d6669f040833",
+  "sha256": "c92b2e7978563ae3ba712c8e3aaf383c54fd9bc34b0fd20e190906ece70ec131",
   "changes": [
-    "Товарный чек можно отправить в формате PDF."
+    "Уменьшен размер приложения за счёт сжатия справочников."
   ]
 }
